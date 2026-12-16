@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃連區免試落點預估</title>
+<meta name="description" content="桃連區高中職免試入學落點預估：輸入個別序位，選擇試模擬或正式免試資料庫，依歷年錄取序位估計各校各科錄取機率，排出夢幻、落點、保底三個志願。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10201c,#e8f1ee);--mute:light-dark(#55645f,#9fb1ab);--line:light-dark(#dbe4e1,#24352f);--zone:light-dark(#f3f8f1,#12221d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--g);color:#fff}
+.top h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+.top p.sub{color:var(--lime);margin:10px 0 22px;max-width:68ch}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px;margin-bottom:22px}
+.seg button{all:unset;cursor:pointer;padding:10px 20px;border-radius:999px;font:600 16px Inter,"Noto Sans TC",sans-serif;color:#fff;min-height:24px}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;align-items:end}
+.form label.l{display:block;font-size:14px;color:var(--lime);margin-bottom:6px}
+.form input[type=number],.form select{width:100%;height:46px;font:600 18px Inter,sans-serif;padding:0 12px;border:2px solid transparent;border-radius:8px;background:#fff;color:#10201c}
+.form input:focus-visible,.form select:focus-visible,.chips label:focus-within,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.chips .cap{width:100%;font-size:14px;color:var(--lime);margin:4px 0 0}
+.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:15px;margin:0;cursor:pointer}
+.chips input{width:18px;height:18px;accent-color:var(--coral)}
+.chips label:has(input:checked){background:var(--lime);color:var(--g);border-color:var(--lime)}
+.note{font-size:14px;color:var(--lime);grid-column:1/-1;margin:0}
+
+.picks{background:var(--zone)}
+.picks h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.picks .lead{color:var(--mute);margin:0 0 20px;max-width:80ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.card .slot{font-size:14px;color:var(--mute)}
+.card .slot b{font:700 18px "Inter Tight","Noto Sans TC",sans-serif;color:var(--ink);margin-inline-end:6px}
+.card .name{font:700 24px/1.15 "Inter Tight","Noto Sans TC",sans-serif}
+.card .grp{font-size:14px;color:var(--mute)}
+.card .p{font:700 44px/1 "Inter Tight",sans-serif;color:light-dark(var(--g),var(--lime))}
+.card .tag{justify-self:start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--lime);color:var(--g)}
+.card .tag.hot{background:var(--coral);color:#fff}
+.card .meta{font-size:14px;color:var(--mute)}
+.card.none .name{color:var(--mute);font-size:18px}
+.sum{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sum div{font-size:14px;color:var(--mute)}
+.sum b{display:block;font:700 30px/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+
+.all h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.all .lead{color:var(--mute);margin:0 0 16px;max-width:80ch}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:13px}
+.bar{position:relative;height:22px;background:var(--zone);border-radius:4px;min-width:110px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--g)}
+.bar span{position:relative;padding-left:8px;font:600 13px/22px Inter,sans-serif;color:#fff}
+.bar.lo span{color:var(--ink)}
+tr.chosen td:first-child{font-weight:700}
+tr.chosen td:first-child::after{content:"  ● " attr(data-tag);color:var(--coral);font-size:13px}
+.hist{font-size:13px;color:var(--mute)}
+.hist .b{color:light-dark(var(--g),var(--lime));font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+
+.rules{background:var(--g);color:#fff}
+.rules h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.steps div{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 6px;text-align:center;font-size:14px}
+.steps b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:var(--lime)}
+.steps div:first-child{background:var(--lime);color:var(--g)}.steps div:first-child b{color:var(--g)}
+@media(max-width:600px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rules ul{margin:0;padding-left:1.2em;max-width:80ch}
+.rules li{margin:6px 0}
+.rules .small{font-size:14px;color:var(--lime);margin-top:18px;max-width:80ch}
+
+.adv{background:var(--bg)}
+.adv h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.adv .lead{color:var(--mute);margin:0 0 16px;max-width:80ch}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;background:var(--zone)}
+.slot label{font-size:14px;color:var(--mute)}
+.slot b{font:700 18px "Inter Tight","Noto Sans TC",sans-serif;color:var(--ink)}
+.slot select{width:100%;height:44px;font:500 16px Inter,"Noto Sans TC",sans-serif;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 16px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--g)}
+.warn{border-left:4px solid var(--coral);padding:8px 12px;margin:0 0 12px;background:var(--zone)}
+tr.blk td{background:var(--zone);font-weight:600}
+tr.dim td{color:var(--mute)}
+td.c{text-align:center}
+.chips[data-tabhide=true]{display:none!important}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:14px 18px;min-height:24px;font:600 16px Inter,"Noto Sans TC",sans-serif;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:light-dark(var(--g),var(--lime));border-bottom-color:var(--coral)}
+.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.alert{border:2px solid var(--coral);border-radius:10px;padding:12px 16px;margin:0 0 20px;background:light-dark(#fff4f1,#2a1714);max-width:90ch}
+.alert b{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:1px 10px;margin-inline-end:8px;font-size:14px}
+.small-note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:90ch}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>桃連區免試落點預估</h1>
+    <p class="sub">選資料庫、輸入個別序位。「落點查詢」依類型與職群排出夢幻、落點、保底三個前三志願；「進階查詢」依你選的前三個志願序群科，列出跨校同職群連續選填的完整志願清單。</p>
+    <div class="seg" role="group" aria-label="資料庫">
+      <button type="button" data-db="正式" aria-pressed="true">正式免試</button>
+      <button type="button" data-db="試模擬" aria-pressed="false">試模擬</button>
+    </div>
+    <form class="form" id="f">
+      <div><label class="l" for="rank" id="rankLab">個別序位</label><input id="rank" type="number" min="1" step="1" value="4000" inputmode="numeric"></div>
+      <div><label class="l" for="risk">填法</label>
+        <select id="risk"><option value="safe">保守：保底優先</option><option value="mid" selected>平衡：夢幻、落點、保底各一</option><option value="bold">積極：夢幻放更高</option></select></div>
+      <div class="formalOnly"><label class="l" for="quota">116 名額相對 115 增減（%）</label><input id="quota" type="number" step="1" value="0"></div>
+      <div class="chips mainOnly" role="group" aria-label="學校類型">
+        <p class="cap">學校類型</p>
+        <label><input type="checkbox" name="t" value="公立普通科" checked>公立普通科</label>
+        <label><input type="checkbox" name="t" value="私立普通科" checked>私立普通科</label>
+        <label><input type="checkbox" name="t" value="綜合高中">綜合高中</label>
+        <label><input type="checkbox" name="t" value="公立專業群科">公立專業群科</label>
+        <label><input type="checkbox" name="t" value="私立專業群科">私立專業群科</label>
+      </div>
+      <div class="chips hide mainOnly" role="group" aria-label="職群" id="grpBox"><p class="cap">職群（專業群科依職群比對）</p></div>
+      <p class="note" id="dbNote"></p>
+    </form>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="功能分頁"><div class="wrap" role="tablist">
+  <button type="button" role="tab" id="tabMain" data-tab="main" aria-selected="true" aria-controls="pMain">落點查詢</button>
+  <button type="button" role="tab" id="tabAdv" data-tab="adv" aria-selected="false" aria-controls="pAdv">進階查詢：依群科排志願</button>
+</div></nav>
+
+<div id="pMain" role="tabpanel" aria-labelledby="tabMain">
+<section class="band picks">
+  <div class="wrap">
+    <p class="alert" role="note"><b>注意</b>本頁落點是依歷年錄取資料統整推估而得，並非本年度的錄取預估；實際錄取結果仍依當年度考生表現、招生名額與官方分發結果為準。</p>
+    <h2>建議的前三志願</h2>
+    <p class="lead" id="pickLead"></p>
+    <div class="cards" id="cards"></div>
+    <div class="sum">
+      <div>前三志願至少錄取一所<b id="any">—</b></div>
+      <div>前三志願都落空的風險<b id="miss">—</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band all">
+  <div class="wrap">
+    <h2>所選範圍全部校科的錄取機率</h2>
+    <p class="lead" id="allLead"></p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>校｜科別</th><th>職群</th><th id="cutHead">估計門檻</th><th>前三志願錄取機率</th><th>歷年最低錄取序位</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+<div id="pAdv" role="tabpanel" aria-labelledby="tabAdv" class="hide">
+<section class="band adv">
+  <div class="wrap">
+    <p class="alert" role="note"><b>注意</b>下列各志願序的排序，是協助填志願者列出最多可能的組合，並非建議照單全填。實際選填哪些志願、排列順序，請依自己的興趣、能力、通勤與家庭等實際需求決定，並與家長、導師及輔導老師討論。落點同樣依歷年資料統整推估，並非本年度的錄取預估。</p>
+    <h2>進階：依群科排志願</h2>
+    <p class="lead">選前三個志願序要填的類別。專業群科同一職群可以跨校連續填，整串只算一個志願序（都拿 15 分）；普通科與綜合高中每校各算一個志願序。同一職群內依估計門檻序位由前到後（由難到易）排列。</p>
+    <div class="slots" id="slots"></div>
+    <div class="opts" role="group" aria-label="進階選項">
+      <label><input type="checkbox" id="aPub" checked>含公立</label>
+      <label><input type="checkbox" id="aPri" checked>含私立</label>
+      <label><input type="checkbox" id="aNight">含進修部（夜間）</label>
+      <label><input type="checkbox" id="aLow">隱藏錄取機率低於 5% 的校科</label>
+    </div>
+    <div id="advWarn"></div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>志願</th><th>志願序</th><th>校｜科別</th><th>職群</th><th>估計門檻</th><th>錄取機率</th><th>輪到這格的機率</th></tr></thead>
+        <tbody id="advTb"></tbody>
+      </table>
+    </div>
+    <p class="small-note">說明：「錄取機率」是單一校科依歷年門檻推估的機率。志願序標題列的「錄取其中任一校科的預估機率」是假設前面的志願都沒錄取、輪到這個志願序時，至少被其中一個校科錄取的機率，以 1 −（各校科都沒錄取的機率相乘）估算；因為各校門檻同一年常一起變深或變淺，這個數字會偏樂觀。「輪到這格的機率」是前面所有志願都沒錄取的機率。以上皆依歷年資料推估，並非本年度的錄取預估。</p>
+  </div>
+</section>
+
+</div>
+<section class="band rules">
+  <div class="wrap">
+    <h2>為什麼前三志願最關鍵</h2>
+    <div class="steps">
+      <div><b>15</b>第 1–3 志願</div><div><b>12</b>第 4–6</div><div><b>9</b>第 7–9</div><div><b>6</b>第 10–12</div><div><b>3</b>第 13–15</div><div><b>1</b>第 16–30</div>
+    </div>
+    <ul>
+      <li>個別序位不含志願序積分，分發時才加上該志願的分數，所以本頁只建議放在第 1–3 志願的組合。</li>
+      <li>依志願順序分發：第一個積分夠的志願就錄取，所以夢幻放第 1、落點放第 2、保底放第 3，順序不能倒。</li>
+      <li>專業群科同一職群連續填（可跨校）算同一志願序：例如三所學校的商業與管理群科別連著填，都拿 15 分；普通科每校各算一個志願序。</li>
+      <li>填報類型要和家長、導師、輔導教師的建議一致，各 2 分，最多 6 分。</li>
+      <li>前三志願之後仍要把 30 個志願填好填滿。</li>
+    </ul>
+    <p class="small" id="limits"></p>
+  </div>
+</section>
+
+<script>
+{
+const DB=__DB__;
+const RISK={safe:[.35,.65,.95],mid:[.2,.5,.9],bold:[.1,.4,.85]};
+const LB=[['夢幻','第 1 志願'],['落點','第 2 志願'],['保底','第 3 志願']];
+// 志願序少 3 分的序位位移：五科積分與序位中位數的邏輯斯關係（會考／試模擬各一組）
+const LOG={正式:{A:5.73709,B:.28394},試模擬:{A:5.01220,B:.26415}};
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('zh-TW'), pct=p=>(p>=.995?'>99':p<.005?'<1':Math.round(p*100))+'%';
+const mask=v=>{const h=Math.floor(Number(v)/100);return (h>0?String(h):'')+'XX'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+let st={db:'正式',rank:4000,risk:'mid',quota:0,t:['公立普通科','私立普通科'],grp:[]};
+let saved=null;try{saved=JSON.parse(localStorage.getItem('luodian4')||'null')}catch(e){}
+if(saved)Object.assign(st,saved);
+const N=()=>{const m=DB.meta[st.db],ys=Object.keys(m.N);return m.N[ys[ys.length-1]]};
+const shift3=r=>{const {A,B}=LOG[st.db],n=N(),p=Math.min(Math.max(r/n,1e-4),.999),x=(A+Math.log(1/p-1))/B;return n/(1+Math.exp(B*(x-3)-A))};
+const q=()=>st.db==='正式'?st.quota:0;
+const prob=(r,m)=>m.open?.97:1-Phi((Math.log(r)-Math.log(m.mu*(1+q()/100)))/m.sd);
+const F=$('f');
+if(!saved)st.grp=groups();
+function groups(){const s=new Set(DB[st.db].filter(m=>m.t.endsWith('專業群科')).map(m=>m.grp));return [...s].sort()}
+function buildGrp(){const g=groups();
+  $('grpBox').innerHTML='<p class="cap">職群（專業群科依職群比對）</p><label><input type="checkbox" id="grpAll"'+(g.every(x=>st.grp.includes(x))?' checked':'')+'>全選</label>'+g.map(x=>`<label><input type="checkbox" name="grp" value="${esc(x)}"${st.grp.includes(x)?' checked':''}>${esc(x)}</label>`).join('')}
+function load(){$('rank').value=st.rank;$('risk').value=st.risk;$('quota').value=st.quota;
+  for(const c of F.querySelectorAll('input[name=t]'))c.checked=st.t.includes(c.value);
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.db===st.db);buildGrp()}
+function read(){st.rank=+$('rank').value||1;st.risk=$('risk').value;st.quota=+$('quota').value||0;
+  st.t=[...F.querySelectorAll('input[name=t]:checked')].map(c=>c.value);
+  st.grp=[...F.querySelectorAll('input[name=grp]:checked')].map(c=>c.value);
+  try{localStorage.setItem('luodian4',JSON.stringify(st))}catch(e){}}
+const label=m=>m.s+' '+m.d;
+const ADV_KEY='luodianAdv';
+let adv={slots:[{c:'',s:''},{c:'',s:''},{c:'',s:''}]};
+try{const a=JSON.parse(localStorage.getItem(ADV_KEY)||'null');if(a&&a.slots)adv=a}catch(e){}
+const PERSCHOOL=c=>c==='普通科'||c==='綜合高中';
+function advPool(){const pub=$('aPub').checked,pri=$('aPri').checked,night=$('aNight').checked;
+  return DB[st.db].filter(m=>(m.t.startsWith('公立')?pub:pri)&&(night||!m.s.includes('進修部')))}
+function advCats(){const g=new Set(DB[st.db].map(m=>m.grp));const out=['普通科','綜合高中'].filter(x=>g.has(x));
+  return out.concat([...g].filter(x=>!out.includes(x)).sort())}
+function buildSlots(){const cats=advCats();
+  $('slots').innerHTML=[0,1,2].map(i=>`<div class="slot"><label for="sc${i}"><b>第 ${i+1} 志願序</b>　15 分・${LB[i][0]}</label>
+    <select id="sc${i}" data-i="${i}" class="sc"><option value="">（未選）</option>${cats.map(c=>`<option${adv.slots[i].c===c?' selected':''}>${esc(c)}</option>`).join('')}</select>
+    <select id="ss${i}" data-i="${i}" class="ss hide" aria-label="第 ${i+1} 志願序的學校"></select></div>`).join('')}
+function renderAdv(){
+  const r=st.rank,th=RISK[st.risk],pool=advPool().map(m=>({...m,p:prob(r,m)}));
+  const warn=[];const used=new Set();const list=[];
+  adv.slots.forEach((sl,i)=>{
+    const sel=$('ss'+i);
+    if(!sl.c){sel.classList.add('hide');return}
+    const cand=pool.filter(m=>m.grp===sl.c).sort((a,b)=>(a.open?1e9:a.mu)-(b.open?1e9:b.mu));
+    if(PERSCHOOL(sl.c)){
+      sel.classList.remove('hide');
+      const avail=cand.filter(m=>!used.has(m.k)||m.k===sl.s);
+      if(!avail.some(m=>m.k===sl.s)){const d=avail.find(m=>m.p>=th[i])||avail[avail.length-1];sl.s=d?d.k:''}
+      sel.innerHTML=avail.map(m=>`<option value="${esc(m.k)}"${m.k===sl.s?' selected':''}>${esc(m.s)}（${pct(m.p)}）</option>`).join('')||'<option value="">沒有可選的學校</option>';
+      const m=cand.find(x=>x.k===sl.s);if(m){used.add(m.k);list.push({...m,slot:i})}
+    }else{
+      sel.classList.add('hide');
+      const prevSame=i>0&&adv.slots[i-1].c===sl.c;
+      if(prevSame)warn.push(`第 ${i} 與第 ${i+1} 志願序選了同一職群「${sl.c}」，連續填會合併成同一個志願序，第 ${i+1} 志願序請改選其他類別。`);
+      else if(adv.slots.slice(0,i).some(x=>x.c===sl.c))warn.push(`「${sl.c}」已在前面的志願序填過，這裡不再重複列出。`);
+      if(prevSame||adv.slots.slice(0,i).some(x=>x.c===sl.c))return;
+      let c=cand.filter(m=>!used.has(m.k));
+      if($('aLow').checked)c=c.filter(m=>m.p>=.05);
+      if(!c.length)warn.push(`「${sl.c}」在目前的條件下沒有可填的校科。`);
+      c.forEach(m=>{used.add(m.k);list.push({...m,slot:i})});
+    }
+  });
+  let cut=list;if(list.length>30){warn.push(`三個志願序共 ${list.length} 個校科，超過 30 個志願上限，只列前 30 個；可勾選「隱藏錄取機率低於 5%」或改用較少校科的職群。`);cut=list.slice(0,30)}
+  for(let i=0;i<2;i++){const blk=cut.filter(x=>x.slot===i);if(!blk.length)continue;
+    const any=1-blk.reduce((t,x)=>t*(1-x.p),1);
+    if(any>=.99&&cut.some(x=>x.slot>i)){warn.push(`第 ${i+1} 志願序幾乎確定錄取（約 ${pct(any)}），後面的志願序很可能用不到；想讀的、較難的類別請排在前面。`);break}}
+  $('advWarn').innerHTML=warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('');
+  let reach=1,html='',last=-1;
+  cut.forEach((m,j)=>{
+    if(m.slot!==last){const blk=cut.filter(x=>x.slot===m.slot),any=1-blk.reduce((a,x)=>a*(1-x.p),1);
+      html+=`<tr class="blk"><td colspan="7">第 ${m.slot+1} 志願序：${esc(adv.slots[m.slot].c)}　${blk.length} 個志願｜輪到此志願序時，錄取其中任一校科的預估機率約 ${pct(any)}</td></tr>`;last=m.slot}
+    html+=`<tr class="${reach<.01?'dim':''}"><td class="c" data-l="志願">${j+1}</td><td class="c" data-l="志願序">${m.slot+1}（15 分）</td><td data-l="校｜科別">${esc(label(m))}<small>${esc(m.t)}</small></td><td data-l="職群">${esc(m.grp)}</td><td class="num" data-l="估計門檻">${m.open?'最底區間':esc(mask(m.mu*(1+q()/100)))}</td><td data-l="錄取機率"><div class="bar${m.p<.25?' lo':''}"><i style="width:${(m.p*100).toFixed(1)}%"></i><span>${pct(m.p)}</span></div></td><td class="num" data-l="輪到這格">${reach<.01?'前面幾乎已錄取':pct(reach)}</td></tr>`;
+    reach*=1-m.p});
+  $('advTb').innerHTML=html||'<tr><td colspan="7">請在上方選擇前三個志願序的類別。</td></tr>';
+  try{localStorage.setItem(ADV_KEY,JSON.stringify(adv))}catch(e){}
+}
+function render(){
+  const formal=st.db==='正式', meta=DB.meta[st.db], ys=meta.years;
+  for(const e of document.querySelectorAll('.formalOnly'))e.classList.toggle('hide',!formal);
+  const vocational=st.t.some(t=>t.endsWith('專業群科'));
+  $('grpBox').classList.toggle('hide',!vocational);
+  $('rankLab').textContent=formal?'會考個別序位（區間前端）':'試模擬個別序位（區間前端）';
+  $('dbNote').textContent=formal
+    ?'正式免試資料庫：'+ys[0]+'–'+ys[ys.length-1]+' 年正式免試錄取個案，113–115 年再以區域預測的可錄取序位校正。估計 116 年。'
+    :'試模擬資料庫：'+ys[0]+'–'+ys[ys.length-1]+' 年試模擬放榜個案，序位直接用試模擬個別序位比對，不換算成會考。';
+  $('cutHead').textContent=formal?'116 估計門檻':'試模擬估計門檻';
+  const r=st.rank;
+  const rows=DB[st.db].filter(m=>st.t.includes(m.t.endsWith('綜合高中')?'綜合高中':m.t)&&(!m.t.endsWith('專業群科')||st.grp.includes(m.grp)))
+    .map(m=>({...m,p:prob(r,m)}));
+  const th=RISK[st.risk],pick=[];let start=0;
+  for(let s=0;s<3;s++){const i=rows.findIndex((m,j)=>j>=start&&m.p>=th[s]);if(i<0){pick.push(null);continue}pick.push(rows[i]);start=i+1}
+  $('pickLead').textContent=rows.length?'序位 '+fmt(r)+'，填法「'+$('risk').selectedOptions[0].text+'」。夢幻：機率至少 '+Math.round(th[0]*100)+'% 中最難的；落點：至少 '+Math.round(th[1]*100)+'%；保底：至少 '+Math.round(th[2]*100)+'%。':'請至少勾選一個學校類型（專業群科還要勾職群）。';
+  $('cards').innerHTML=pick.map((m,s)=>m?`<div class="card"><div class="slot"><b>${LB[s][0]}</b>${LB[s][1]}</div><div class="name">${esc(label(m))}</div><div class="grp">${esc(m.grp)}・${esc(m.t)}</div><div class="p">${pct(m.p)}</div><span class="tag${m.p<.5?' hot':''}">${m.p<.5?'有風險':m.p<.85?'機會不錯':'很穩'}</span><div class="meta">${m.open?'近年最底區間也曾錄取':'估計門檻約 '+esc(mask(m.mu*(1+q()/100)))}</div></div>`
+    :`<div class="card none"><div class="slot"><b>${LB[s][0]}</b>${LB[s][1]}</div><div class="name">所選範圍中找不到機率達 ${Math.round(th[s]*100)}% 的校科</div><div class="meta">可多勾選類型或職群，或改用保守填法。</div></div>`).join('');
+  const got=pick.filter(Boolean),miss=got.reduce((a,m)=>a*(1-m.p),1);
+  $('any').textContent=got.length?pct(Math.max(...got.map(m=>m.p)))+' 以上':'—';
+  $('miss').textContent=got.length?'約 '+pct(miss)+' 以下':'—';
+  $('allLead').textContent='由難到易排列，機率以放在第 1–3 志願（志願序 15 分）計算。歷年欄中綠色數字表示已用區域預測資料校正'+(formal?'':'（試模擬無區域預測資料，只用個案）')+'。';
+  const tag=new Map(got.map((m,i)=>[m.k,LB[pick.indexOf(m)][0]]));
+  $('tb').innerHTML=rows.map(m=>`<tr class="${tag.has(m.k)?'chosen':''}"><td data-l="校｜科別" data-tag="${esc(tag.get(m.k)||'')}">${esc(label(m))}<small>${esc(m.t)}</small></td><td data-l="職群">${esc(m.grp)}</td><td class="num" data-l="估計門檻">${m.open?'最底區間':esc(mask(m.mu*(1+q()/100)))}</td><td data-l="前三志願"><div class="bar${m.p<.25?' lo':''}"><i style="width:${(m.p*100).toFixed(1)}%"></i><span>${pct(m.p)}</span></div></td><td class="hist" data-l="歷年">${Object.entries(m.h).sort().map(([y,v])=>`<span class="${String(m.src[y]).includes('區域')?'b':''}">${esc(y)}：${esc(mask(v))}</span>`).join('　')}</td></tr>`).join('')||'<tr><td colspan="5">沒有符合條件的校科。</td></tr>';
+  $('limits').innerHTML=formal
+    ?'資料與限制：正式免試門檻取每年已知最低錄取序位（區間後端），來源為歷年錄取個案（已排除特殊身分與體育班），113–115 年再與區域預測的各校最低錄取序位比對取較深者。個案只有一人的年份只當下限使用；資料只有一兩年的校科機率較不穩。區域實際最低錄取通常比已知個案更深，所以本頁偏保守。116 年考生約多 3,000 人，但門檻跟著名額走，名額不變時絕對序位大致不變。規則依 111–115 學年度積分對照表，116 簡章公布後請再核對。'
+    :'資料與限制：試模擬門檻取每年試模擬放榜的已知最低錄取序位（區間後端），來源為 110–114 年試模擬錄取個案（已排除特殊身分與體育班）。區域預測資料只有正式免試，試模擬沒有區域預測資料可校正。試模擬報名人數比正式會考多約 4,000–5,000 人，所以同一學校的試模擬序位門檻會比正式免試深；請勿拿試模擬序位比對正式免試資料庫。';
+  renderAdv();
+}
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.db=b.dataset.db;st.grp=groups();adv.slots.forEach(x=>x.s='');buildSlots();load();read();render()});
+let tab=location.hash==='#adv'?'adv':'main';
+function showTab(t){tab=t;$('pMain').classList.toggle('hide',t!=='main');$('pAdv').classList.toggle('hide',t!=='adv');
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.tab===t);
+  for(const e of document.querySelectorAll('.mainOnly'))e.dataset.tabhide=t!=='main';
+  render();try{history.replaceState(null,'',t==='adv'?'#adv':location.pathname+location.search)}catch(e){}}
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>showTab(b.dataset.tab));
+document.querySelector('.tabs .wrap').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tab==='main'?'adv':'main';showTab(n);(n==='adv'?$('tabAdv'):$('tabMain')).focus()}});
+buildSlots();load();showTab(tab);
+F.addEventListener('input',e=>{
+  if(e.target.id==='grpAll'){for(const c of F.querySelectorAll('input[name=grp]'))c.checked=e.target.checked}
+  read();const a=$('grpAll');if(a)a.checked=st.grp.length===groups().length&&st.grp.length>0;render()});
+F.addEventListener('submit',e=>e.preventDefault());
+document.querySelector('.adv').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i;
+  if(t.classList.contains('sc')){adv.slots[i]={c:t.value,s:''}}
+  else if(t.classList.contains('ss')){adv.slots[i].s=t.value}
+  renderAdv()});
+}
+</script>
+</body>
+</html>
