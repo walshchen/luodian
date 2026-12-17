@@ -193,7 +193,7 @@ function render(){
   $('grpBox').classList.toggle('hide',!vocational);
   $('rankLab').textContent=formal?'會考個別序位（區間前端）':'試模擬個別序位（區間前端）';
   $('dbNote').textContent=formal
-    ?'正式免試資料庫：'+ys[0]+'–'+ys[ys.length-1]+' 年正式免試錄取個案，113–115 年再以區域公布的可錄取序位校正。估計 116 年。'
+    ?'正式免試資料庫：'+ys[0]+'–'+ys[ys.length-1]+' 年正式免試錄取個案，113–115 年再以區域預測的可錄取序位校正。估計 116 年。'
     :'試模擬資料庫：'+ys[0]+'–'+ys[ys.length-1]+' 年試模擬放榜個案，序位直接用試模擬個別序位比對，不換算成會考。';
   $('cutHead').textContent=formal?'116 估計門檻':'試模擬估計門檻';
   const r=st.rank;
@@ -207,12 +207,12 @@ function render(){
   const got=pick.filter(Boolean),miss=got.reduce((a,m)=>a*(1-m.p),1);
   $('any').textContent=got.length?pct(Math.max(...got.map(m=>m.p)))+' 以上':'—';
   $('miss').textContent=got.length?'約 '+pct(miss)+' 以下':'—';
-  $('allLead').textContent='由難到易排列，機率以放在第 1–3 志願（志願序 15 分）計算。歷年欄中綠色數字表示已用區域公布資料校正'+(formal?'':'（試模擬無區域資料，只用個案）')+'。';
+  $('allLead').textContent='由難到易排列，機率以放在第 1–3 志願（志願序 15 分）計算。歷年欄中綠色數字表示已用區域預測資料校正'+(formal?'':'（試模擬無區域預測資料，只用個案）')+'。';
   const tag=new Map(got.map((m,i)=>[m.k,LB[pick.indexOf(m)][0]]));
   $('tb').innerHTML=rows.map(m=>`<tr class="${tag.has(m.k)?'chosen':''}"><td data-l="校｜科別" data-tag="${esc(tag.get(m.k)||'')}">${esc(label(m))}<small>${esc(m.t)}</small></td><td data-l="職群">${esc(m.grp)}</td><td class="num" data-l="估計門檻">${m.open?'最底區間':esc(fmt(m.mu*(1+q()/100)))}</td><td data-l="前三志願"><div class="bar${m.p<.25?' lo':''}"><i style="width:${(m.p*100).toFixed(1)}%"></i><span>${pct(m.p)}</span></div></td><td class="hist" data-l="歷年">${Object.entries(m.h).sort().map(([y,v])=>`<span class="${String(m.src[y]).includes('區域')?'b':''}">${esc(y)}：${esc(fmt(v))}</span>`).join('　')}</td></tr>`).join('')||'<tr><td colspan="5">沒有符合條件的校科。</td></tr>';
   $('limits').innerHTML=formal
-    ?'資料與限制：正式免試門檻取每年已知最低錄取序位（區間後端），來源為歷年錄取個案（已排除特殊身分與體育班），113–115 年再與區域公布的各校最低錄取序位比對取較深者。個案只有一人的年份只當下限使用；資料只有一兩年的校科機率較不穩。區域實際最低錄取通常比已知個案更深，所以本頁偏保守。116 年考生約多 3,000 人，但門檻跟著名額走，名額不變時絕對序位大致不變。規則依 111–115 學年度積分對照表，116 簡章公布後請再核對。'
-    :'資料與限制：試模擬門檻取每年試模擬放榜的已知最低錄取序位（區間後端），來源為 110–114 年試模擬錄取個案（已排除特殊身分與體育班）。區域公布資料只有正式免試，試模擬沒有區域資料可校正。試模擬報名人數比正式會考多約 4,000–5,000 人，所以同一學校的試模擬序位門檻會比正式免試深；請勿拿試模擬序位比對正式免試資料庫。';
+    ?'資料與限制：正式免試門檻取每年已知最低錄取序位（區間後端），來源為歷年錄取個案（已排除特殊身分與體育班），113–115 年再與區域預測的各校最低錄取序位比對取較深者。個案只有一人的年份只當下限使用；資料只有一兩年的校科機率較不穩。區域實際最低錄取通常比已知個案更深，所以本頁偏保守。116 年考生約多 3,000 人，但門檻跟著名額走，名額不變時絕對序位大致不變。規則依 111–115 學年度積分對照表，116 簡章公布後請再核對。'
+    :'資料與限制：試模擬門檻取每年試模擬放榜的已知最低錄取序位（區間後端），來源為 110–114 年試模擬錄取個案（已排除特殊身分與體育班）。區域預測資料只有正式免試，試模擬沒有區域預測資料可校正。試模擬報名人數比正式會考多約 4,000–5,000 人，所以同一學校的試模擬序位門檻會比正式免試深；請勿拿試模擬序位比對正式免試資料庫。';
 }
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.db=b.dataset.db;st.grp=groups();load();read();render()});
 load();render();
